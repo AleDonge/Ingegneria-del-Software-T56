@@ -15,3 +15,7 @@ Facciamo Trento brings activities, people, and spaces together on one map. Anyon
 Municipalities, organizations, and institutions can manage spaces and confirm booking requests through the app. Spaces without a manager can still be booked and do not require confirmation.
 
 The goal is not just to help people meet once, but to help them meet again—building connections and bringing public spaces to life.
+
+## Documentation
+
+See [documentation](docs/README.md) for project documents and contribution guidelines.
