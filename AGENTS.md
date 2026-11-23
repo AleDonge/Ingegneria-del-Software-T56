@@ -8,3 +8,5 @@ Read only the documentation needed for the current task.
 - for code changes, start with the [contributing guide](docs/CONTRIBUTING.md) and read any relevant requirements before editing
 
 Keep changes small, scoped to the request, and consistent with existing patterns.
+
+When committing AI-assisted work, follow the [co-author attribution guidelines](docs/CONTRIBUTING.md#ai-co-authors).
