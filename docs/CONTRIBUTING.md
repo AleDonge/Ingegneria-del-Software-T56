@@ -4,10 +4,12 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) for commit mess
 
 ## AI co-authors
 
-Keep the human contributor as the Git author. If an AI agent contributed to the work in a commit, credit it with a `Co-authored-by` trailer at the end of the commit message, separated from the subject or body by a blank line. Use one trailer per contributing agent, and omit the trailer for human-only commits.
+Keep the human as the Git author. For AI-assisted commits, add one `Co-authored-by` trailer per contributing model after a blank line. Name the model, not the CLI.
 
-Credit the model that contributed, not the CLI used to run it. For OpenAI models, use the model name and `noreply@openai.com`. For example:
+Use `<model-slug>@ai.invalid` for every model. Lowercase the model name and replace spaces with hyphens.
+
+For example:
 
 ```text
-Co-authored-by: GPT-6.2 Sol <noreply@openai.com>
+Co-authored-by: GPT-6.2 Sol <gpt-6.2-sol@ai.invalid>
 ```
