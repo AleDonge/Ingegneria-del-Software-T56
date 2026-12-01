@@ -1,0 +1,180 @@
+openapi: 3.0.0
+info:
+  title: Facciamo Trento API
+  description: Specifiche OpenAPI 3.0 per le API REST della piattaforma Facciamo Trento.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Server locale di sviluppo
+paths:
+  /auth/register:
+    post:
+      summary: Registrazione nuovo utente
+      description: Consente ad un visitatore di registrarsi fornendo email e password.
+      tags:
+        - Autenticazione
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegisterRequest'
+      responses:
+        '201':
+          description: Utente registrato con successo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRegisterResponse'
+        '400':
+          description: Dati di registrazione non validi o mancanti.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Email già registrata nel sistema.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/login:
+    post:
+      summary: Login ed emissione token JWT
+      description: Autentica l'utente tramite credenziali locali e restituisce un token JWT.
+      tags:
+        - Autenticazione
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLoginRequest'
+      responses:
+        '200':
+          description: Autenticazione effettuata con successo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          description: Credenziali errate o account non attivo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/me:
+    get:
+      summary: Profilo dell'utente corrente
+      description: Restituisce le informazioni del profilo dell'utente autenticato.
+      tags:
+        - Utenti
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dati del profilo recuperati con successo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Token mancante o non valido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Inserire il token JWT ottenuto dall'endpoint di login.
+
+  schemas:
+    UserRegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: mario.rossi@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: Password123!
+
+    UserRegisterResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 65f4b8a1d2e3a5b6c7f8d7w1
+        email:
+          type: string
+          example: mario.rossi@example.com
+        role:
+          type: string
+          enum: [citizen, operator, admin]
+          example: citizen
+        createdAt:
+          type: string
+          format: date-time
+          example: '2026-11-30T10:00:00Z'
+
+    UserLoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: mario.rossi@example.com
+        password:
+          type: string
+          format: password
+          example: Password123!
+
+    AuthTokenResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Token JWT di autenticazione da usare nell'header Authorization Bearer.
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        user:
+          $ref: '#/components/schemas/UserProfile'
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 65f4b8a1d2e3a5b6c7f8d7w1
+        email:
+          type: string
+          example: mario.rossi@example.com
+        role:
+          type: string
+          enum: [citizen, operator, admin]
+          example: citizen
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: L'indirizzo email inserito è già registrato.
