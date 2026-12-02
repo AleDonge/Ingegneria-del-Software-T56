@@ -39,7 +39,7 @@ assignees: ''
 ## 🛠️ Task Tecnici (Scomposizione Operativa)
 - [ ] **T0 - Testing (TDD)**: Scrittura dei test di accettazione automatizzati (Jest / Supertest) derivati dagli Acceptance Criteria (test inizialmente fallimentari - "rossi").
 - [ ] **T1 - Modello Dati**: Definizione/aggiornamento dello schema dati e delle entità di persistenza (Mongoose / PostgreSQL).
-- [ ] **T2 - Backend API**: Implementazione dei controller e delle rotte Express secondo il contratto `oas3.yaml`.
+- [ ] **T2 - Backend API**: Implementazione dei controller e delle rotte Express secondo il contratto `api/oas3.yaml`.
 - [ ] **T3 - Frontend UI**: Sviluppo dell'interfaccia utente (componenti Vue.js / integrazione API).
 - [ ] **T4 - Documentazione**: Aggiornamento delle specifiche e del file `docs/requirements.md`.
 
@@ -55,6 +55,6 @@ assignees: ''
 
 ## 🏁 Definition of Done (DoD)
 - [ ] Tutti i test automatizzati correlati agli Acceptance Criteria sono eseguiti con successo ("verdi").
-- [ ] Il contratto OpenAPI (`oas3.yaml`) è stato aggiornato con gli eventuali nuovi endpoint o modifiche.
+- [ ] Il contratto OpenAPI (`api/oas3.yaml`) è stato aggiornato con gli eventuali nuovi endpoint o modifiche.
 - [ ] La Pull Request è stata sottoposta a Code Review e approvata da almeno un membro del team.
 - [ ] I file di tracciabilità (`docs/requirements.md`) e la documentazione di supporto sono stati aggiornati nella PR.

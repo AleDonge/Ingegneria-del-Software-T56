@@ -12,7 +12,7 @@ Closes #<!-- Inserire il numero dell'Issue, es. Closes #1 -->
 - [ ] 🚀 Nuova Feature (User Story)
 - [ ] 🐛 Bug Fix
 - [ ] 🛠️ Refactoring / Pulizia Codice
-- [ ] 📚 Documentazione / Specifiche (`requirements.md`, `spec.md`, `oas3.yaml`)
+- [ ] 📚 Documentazione / Specifiche (`requirements.md`, `spec.md`, `api/oas3.yaml`)
 - [ ] ⚙️ Setup / Chore / Configurazione (`package.json`, `.github`, ecc.)
 
 ---
@@ -21,7 +21,7 @@ Closes #<!-- Inserire il numero dell'Issue, es. Closes #1 -->
 Prima di richiedere la review, verificare di aver completato tutti i seguenti punti:
 
 - [ ] **Test Automatizzati (TDD)**: I test automatizzati (Jest/Supertest) per ciascun Acceptance Criteria (*Given-When-Then*) sono presenti e passano con successo ("verdi").
-- [ ] **Contratto OpenAPI (`oas3.yaml`)**: Le modifiche alle rotte API sono perfettamente allineate con le specifiche OpenAPI.
+- [ ] **Contratto OpenAPI (`api/oas3.yaml`)**: Le modifiche alle rotte API sono perfettamente allineate con le specifiche OpenAPI.
 - [ ] **Documentazione Aggiornata**: Il file `docs/requirements.md` (stato US/Issue link) e i diagrammi pertinenti sono stati aggiornati.
 - [ ] **Code Quality & Linting**: Il codice rispetta le convenzioni di progetto e passa i controlli senza errori/warning.
 - [ ] **Attribuizione AI**: I commit contenenti lavoro assistito da AI seguono le linee guida del progetto (`AGENTS.md`).
