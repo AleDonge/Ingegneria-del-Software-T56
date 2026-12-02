@@ -1,4 +1,4 @@
-# <img src="./assets/logo.jpg" alt="" width="32" height="32" align="absmiddle" style="border-radius: 50%;"> &nbsp; Facciamo Trento
+# <img src="./assets/logo.jpg" alt="" width="40" height="40" align="absmiddle" style="border-radius: 50%;"> &nbsp; Facciamo Trento
 
 [![CI](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml)
 [![CD (release)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml)
