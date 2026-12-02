@@ -1,7 +1,7 @@
 [![CI](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml)
 [![CD (release)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml)
 
-# <img src="./assets/logo.jpg" alt="" width="40" height="40" align="absmiddle" style="border-radius: 50%;"> &nbsp; Facciamo Trento
+# Facciamo Trento
 
 **One map. From an idea to a meetup.**
 
