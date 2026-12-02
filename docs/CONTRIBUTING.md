@@ -77,6 +77,20 @@ fix(api): handle missing activity
 docs: clarify local setup
 ```
 
+## CI and releases
+
+GitHub Actions builds the frontend on pull requests targeting `main` and on
+pushes to `main`. The `Test` step runs the root `npm test` script when it is
+configured.
+
+After CI passes for the current commit on `main`, the CD workflow uses
+semantic-release to publish a version tag and a GitHub Release with release
+notes. `fix` and `perf` trigger a patch, `feat` a minor release, and `!` or a
+`BREAKING CHANGE` footer a major release. Use a Conventional Commit title
+when squash-merging so semantic-release can identify the change. If no
+commit warrants a release, the workflow publishes nothing. The CD badge
+tracks release automation; deployment is not configured.
+
 ## AI co-authors
 
 Keep the human as the Git author. For AI-assisted commits, add one `Co-authored-by` trailer per contributing model after a blank line. Name the model, not the CLI.

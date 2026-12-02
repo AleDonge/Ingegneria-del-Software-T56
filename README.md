@@ -1,5 +1,8 @@
 # Facciamo Trento
 
+[![CI](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/ci.yml)
+[![CD (release)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/AleDonge/Ingegneria-del-Software-T56/actions/workflows/cd.yml)
+
 **One map. From an idea to a meetup.**
 
 Facciamo Trento connects people in Trento through shared activities and the city's public spaces.
