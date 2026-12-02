@@ -9,4 +9,4 @@ Project and software documentation for Facciamo Trento.
 
 ## Software
 
-- [Contributing](CONTRIBUTING.md) — commit conventions.
+To contribute to the codebase, see the [contributing guide](CONTRIBUTING.md) for setup and conventions.

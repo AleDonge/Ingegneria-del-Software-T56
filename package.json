@@ -1,0 +1,15 @@
+{
+  "name": "facciamo-trento",
+  "private": true,
+  "engines": {
+    "node": "^22.18.0 || >=24"
+  },
+  "workspaces": ["app", "api"],
+  "scripts": {
+    "start": "docker compose up -d --wait && concurrently --kill-others --names app,api \"npm run dev -w app\" \"npm run dev -w api\"",
+    "build": "npm run build -w app"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

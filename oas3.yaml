@@ -7,6 +7,33 @@ servers:
   - url: http://localhost:5000/api/v1
     description: Server locale di sviluppo
 paths:
+  /health:
+    get:
+      summary: Verifica la connessione al database
+      responses:
+        '200':
+          description: MongoDB raggiungibile.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [database]
+                properties:
+                  database:
+                    type: string
+                    enum: [reachable]
+        '503':
+          description: MongoDB non disponibile.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [database]
+                properties:
+                  database:
+                    type: string
+                    enum: [unavailable]
+
   /auth/register:
     post:
       summary: Registrazione nuovo utente
