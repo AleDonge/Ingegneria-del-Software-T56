@@ -39,9 +39,24 @@ stop MongoDB. This retains the database volume.
      'db.setup_checks.findOne({_id: "local-dev"})'
    ```
 
+## VS Code workspace
+
+If you use VS Code, open `.vscode/facciamo-trento.code-workspace`. The
+workspace recommends Vue and Container Tools extensions and excludes
+generated `dist` directories from search. VS Code and the extensions are optional.
+
 ## Commit conventions
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages.
+Running `npm ci` from the root of a Git clone installs the Husky hooks. On each
+commit, the `commit-msg` hook runs commitlint. If a message is rejected, read the
+reported rules, fix the message, and retry. For example:
+
+```text
+feat(app): add activity filters
+fix(api): handle missing activity
+docs: clarify local setup
+```
 
 ## AI co-authors
 
