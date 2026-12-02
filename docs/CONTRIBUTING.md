@@ -41,7 +41,7 @@ stop MongoDB. This retains the database volume.
 
 ## VS Code workspace
 
-If you use VS Code, open `.vscode/facciamo-trento.code-workspace`. The
+If you use VS Code, open `.vscode/Facciamo Trento.code-workspace`. The
 workspace recommends Vue and Container Tools extensions and excludes
 generated `dist` directories from search. VS Code and the extensions are optional.
 
