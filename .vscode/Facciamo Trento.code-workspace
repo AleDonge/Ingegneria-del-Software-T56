@@ -6,12 +6,6 @@
     }
   },
   "extensions": {
-    "recommendations": [
-      "Vue.volar",
-      "ms-azuretools.vscode-containers",
-      "tomoki1207.pdf",
-      "eclectic-ai.wiremd-preview",
-      "mongodb.mongodb-vscode"
-    ]
+    "recommendations": ["ms-vscode-remote.remote-containers"]
   }
 }

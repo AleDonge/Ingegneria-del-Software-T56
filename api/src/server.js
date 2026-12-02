@@ -1,5 +1,14 @@
+import { loadEnvFile } from 'node:process'
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import mongoose from 'mongoose'
+
+// Load optional overrides without asking Node's watch mode to watch a missing file.
+try {
+  loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)))
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error
+}
 
 const app = express()
 const port = Number(process.env.API_PORT || 5000)

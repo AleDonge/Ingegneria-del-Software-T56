@@ -1,0 +1,21 @@
+{
+  "name": "Facciamo Trento",
+  "dockerComposeFile": ["../compose.yaml", "compose.yaml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/facciamo-trento",
+  "remoteUser": "node",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [5173],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        "ms-azuretools.vscode-containers",
+        "tomoki1207.pdf",
+        "eclectic-ai.wiremd-preview",
+        "mongodb.mongodb-vscode"
+      ]
+    }
+  }
+}

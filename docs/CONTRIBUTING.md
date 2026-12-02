@@ -15,6 +15,7 @@ Express in development mode. Open <http://127.0.0.1:5173>. Vite forwards
 `/api` requests to Express on port 5000. No cloud credentials are required.
 The defaults work without a `.env` file; copy `.env.example` to `.env` only
 if you need to override them.
+Restart the dev server after changing `.env`.
 
 Press `Ctrl+C` to stop Vue and Express, then run `docker compose down` to
 stop MongoDB. This retains the database volume.
@@ -41,10 +42,27 @@ stop MongoDB. This retains the database volume.
 
 ## VS Code workspace
 
-If you use VS Code, open `.vscode/Facciamo Trento.code-workspace`. The
-workspace recommends Vue, Container Tools, a PDF viewer, Wiremd Live Preview,
-and MongoDB for VS Code.
-It excludes generated `dist` directories from search. VS Code and the extensions are optional.
+If you use VS Code, open `.vscode/Facciamo Trento.code-workspace`. It
+excludes generated `dist` directories from search and recommends the
+Dev Containers extension.
+
+### Develop in a local Dev Container
+
+Start Docker with the Compose plugin, install the recommended extension,
+and choose **Dev Containers: Reopen in Container**. No hosted environment
+or host Node.js installation is needed.
+
+The container uses Node.js 24 and installs the OpenCode CLI, project dependencies, and
+the Vue, Container Tools, PDF Viewer, Wiremd Live Preview, and MongoDB
+extensions. Compose starts MongoDB and stores its data in a local Docker
+volume without publishing its port to the host.
+
+If you already have the container open, choose **Dev Containers: Rebuild
+Container** to install OpenCode. Then run `opencode` in the container terminal.
+
+In the VS Code container terminal, run `npm run dev`, then open
+<http://127.0.0.1:5173> through the forwarded port. Use `npm start` instead
+when developing directly on the host as described above.
 
 ## Commit conventions
 

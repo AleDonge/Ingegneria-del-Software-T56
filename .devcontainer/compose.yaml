@@ -1,0 +1,15 @@
+services:
+  workspace:
+    build:
+      context: .devcontainer
+    command: sleep infinity
+    volumes:
+      - .:/workspaces/facciamo-trento
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/facciamo_trento
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    ports: !reset []
