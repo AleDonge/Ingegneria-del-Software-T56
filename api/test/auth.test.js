@@ -1,5 +1,26 @@
+import mongoose from 'mongoose'
+import { MongoMemoryServer } from 'mongodb-memory-server'
 import request from 'supertest'
 import app from '../src/app.js'
+import User from '../src/models/User.js'
+import { generateToken } from '../src/middlewares/auth.js'
+
+let mongoServer
+
+beforeAll(async () => {
+  mongoServer = await MongoMemoryServer.create()
+  const uri = mongoServer.getUri()
+  await mongoose.connect(uri)
+}, 60000)
+
+afterAll(async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect()
+  }
+  if (mongoServer) {
+    await mongoServer.stop()
+  }
+}, 30000)
 
 describe('US-14: Autenticazione e Gestione Ruoli (API)', () => {
   const testUser = {
@@ -73,7 +94,6 @@ describe('US-14: Autenticazione e Gestione Ruoli (API)', () => {
     })
 
     it('dovrebbe restituire HTTP 200 con i dati del profilo per token valido', async () => {
-      // Otteniamo il token dal login
       const loginRes = await request(app)
         .post('/api/v1/auth/login')
         .send(testUser)
@@ -86,6 +106,20 @@ describe('US-14: Autenticazione e Gestione Ruoli (API)', () => {
       expect(res.statusCode).toBe(200)
       expect(res.body.email).toBe(testUser.email)
       expect(res.body.role).toBe('citizen')
+    })
+  })
+
+  describe('AC-US14-06: Controllo ruoli (RBAC)', () => {
+    it('dovrebbe negare l\'accesso a rotte riservate agli operatori se l\'utente è un citizen', async () => {
+      const citizenUser = await User.findOne({ email: testUser.email })
+      const citizenToken = generateToken(citizenUser)
+
+      const res = await request(app)
+        .get('/api/v1/users/admin-area')
+        .set('Authorization', `Bearer ${citizenToken}`)
+
+      expect(res.statusCode).toBe(403)
+      expect(res.body).toHaveProperty('error', 'Forbidden')
     })
   })
 })
