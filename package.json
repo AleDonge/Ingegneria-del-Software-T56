@@ -9,7 +9,8 @@
     "prepare": "husky",
     "start": "docker compose up -d --wait && npm run dev",
     "dev": "concurrently --kill-others --names app,api \"npm run dev -w app\" \"npm run dev -w api\"",
-    "build": "npm run build -w app"
+    "build": "npm run build -w app",
+    "test": "npm test -w api"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.3",
